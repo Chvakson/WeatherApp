@@ -1,0 +1,382 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.weather-app {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+}
+
+.weather-widget {
+    padding: 30px;
+}
+
+/* Текущая погода */
+.current-weather {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 15px;
+    padding: 25px;
+    color: white;
+    margin-bottom: 30px;
+}
+
+.location-info h1 {
+    font-size: 28px;
+    margin-bottom: 5px;
+}
+
+.last-updated {
+    font-size: 12px;
+    opacity: 0.9;
+    margin-bottom: 20px;
+}
+
+.current-weather-main {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px;
+    align-items: center;
+}
+
+.temp-section {
+    text-align: center;
+}
+
+.temperature {
+    font-size: 64px;
+    font-weight: bold;
+    line-height: 1;
+}
+
+.temp-unit {
+    font-size: 32px;
+    font-weight: normal;
+}
+
+.feels-like {
+    font-size: 14px;
+    margin-top: 10px;
+    opacity: 0.9;
+}
+
+.condition-section {
+    text-align: center;
+}
+
+.weather-icon-large {
+    width: 80px;
+    height: 80px;
+    filter: brightness(0) invert(1);
+}
+
+.condition-text {
+    font-size: 18px;
+    font-weight: 500;
+    margin-top: 10px;
+}
+
+.details-section {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.detail-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.detail-label {
+    font-size: 12px;
+    opacity: 0.8;
+    margin-bottom: 5px;
+}
+
+.detail-value {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* Почасовой прогноз */
+.hourly-forecast {
+    margin-bottom: 40px;
+}
+
+    .hourly-forecast h2 {
+        color: #333;
+        margin-bottom: 20px;
+        font-size: 24px;
+    }
+
+.hourly-scroll {
+    display: flex;
+    overflow-x: auto;
+    gap: 15px;
+    padding-bottom: 10px;
+}
+
+    .hourly-scroll::-webkit-scrollbar {
+        height: 8px;
+    }
+
+    .hourly-scroll::-webkit-scrollbar-track {
+        background: #f1f1f1;
+        border-radius: 10px;
+    }
+
+    .hourly-scroll::-webkit-scrollbar-thumb {
+        background: #667eea;
+        border-radius: 10px;
+    }
+
+.hour-card {
+    flex: 0 0 auto;
+    min-width: 100px;
+    background: #f8f9fa;
+    border-radius: 12px;
+    padding: 15px;
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+    .hour-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+.hour-time {
+    font-weight: 600;
+    color: #667eea;
+    margin-bottom: 10px;
+}
+
+.weather-icon-small {
+    width: 40px;
+    height: 40px;
+    margin: 10px 0;
+}
+
+.hour-temp {
+    font-size: 18px;
+    font-weight: bold;
+    color: #333;
+    margin: 5px 0;
+}
+
+.hour-humidity {
+    font-size: 12px;
+    color: #666;
+}
+
+.rain-chance {
+    font-size: 11px;
+    color: #4a90e2;
+    margin-top: 5px;
+}
+
+/* Прогноз на 3 дня */
+.daily-forecast {
+    margin-bottom: 30px;
+}
+
+    .daily-forecast h2 {
+        color: #333;
+        margin-bottom: 20px;
+        font-size: 24px;
+    }
+
+.daily-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.day-card {
+    background: #f8f9fa;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+    .day-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+.day-name {
+    font-size: 18px;
+    font-weight: 600;
+    color: #667eea;
+    margin-bottom: 5px;
+}
+
+.day-date {
+    font-size: 12px;
+    color: #999;
+    margin-bottom: 15px;
+}
+
+.weather-icon-medium {
+    width: 60px;
+    height: 60px;
+    margin: 15px 0;
+}
+
+.day-temp {
+    font-size: 24px;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.max-temp {
+    color: #ff6b6b;
+}
+
+.min-temp {
+    color: #4ecdc4;
+    margin-left: 10px;
+}
+
+.day-condition {
+    color: #666;
+    font-size: 14px;
+    margin: 10px 0;
+}
+
+.day-humidity {
+    color: #999;
+    font-size: 12px;
+}
+
+/* Кнопка обновления */
+.refresh-button-container {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.refresh-btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 25px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+    .refresh-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    }
+
+/* Загрузка */
+.loading-spinner {
+    text-align: center;
+    padding: 50px;
+}
+
+.spinner {
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid #667eea;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 20px;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* Ошибка */
+.error-container {
+    text-align: center;
+    padding: 50px;
+    background: #fff3f3;
+    border-radius: 12px;
+    margin: 30px;
+}
+
+.error-icon {
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+.error-container h3 {
+    color: #d32f2f;
+    margin-bottom: 10px;
+}
+
+.error-container p {
+    color: #666;
+    margin-bottom: 20px;
+}
+
+.retry-btn {
+    background: #d32f2f;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+    .retry-btn:hover {
+        background: #b71c1c;
+    }
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .weather-widget {
+        padding: 15px;
+    }
+
+    .current-weather-main {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .details-section {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .daily-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hour-card {
+        min-width: 80px;
+    }
+}
+
+footer {
+    position: relative !important;
+}

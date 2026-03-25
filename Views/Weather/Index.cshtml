@@ -1,0 +1,44 @@
+﻿@model WeatherApp.Models.WeatherViewModel
+@{
+    ViewData["Title"] = "Погода в Москве";
+}
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="~/css/weather.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <div class="weather-app">
+            <div id="weather-content">
+                @await Html.PartialAsync("_WeatherWidget", Model)
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        function refreshWeather() {
+            $('#weather-content').html('<div class="loading-spinner"><div class="spinner"></div><p>Загрузка данных о погоде...</p></div>');
+
+            $.get('/Weather/Refresh', function(data) {
+                $('#weather-content').html(data);
+            }).fail(function() {
+                $('#weather-content').html(`
+                    <div class="error-container">
+                        <div class="error-icon">⚠️</div>
+                        <h3>Ошибка загрузки данных</h3>
+                        <p>Не удалось загрузить информацию о погоде. Проверьте подключение к интернету.</p>
+                        <button class="retry-btn" onclick="refreshWeather()">Повторить попытку</button>
+                    </div>
+                `);
+            });
+        }
+    </script>
+</body>
+</html>

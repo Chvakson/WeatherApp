@@ -1,0 +1,124 @@
+﻿@using WeatherApp.Services
+@model WeatherApp.Models.WeatherViewModel
+
+@if (!Model.HasError && Model.WeatherData != null)
+{
+
+    var current = Model.WeatherData.Current;
+    var location = Model.WeatherData.Location;
+
+    <div class="weather-widget">
+        <!-- Текущая погода -->
+        <div class="current-weather">
+            <div class="location-info">
+                <h1>@location?.Name, @location?.Country</h1>
+                <p class="last-updated">Обновлено: @current?.LastUpdated</p>
+            </div>
+
+            <div class="current-weather-main">
+                <div class="temp-section">
+                    <div class="temperature">
+                        <span class="temp-value">@Math.Round(current?.TempC ?? 0)</span>
+                        <span class="temp-unit">°C</span>
+                    </div>
+                    <div class="feels-like">Ощущается как @Math.Round(current?.FeelsLikeC ?? 0)°C</div>
+                </div>
+
+                <div class="condition-section">
+                    <img src="@(current?.Condition?.Icon?.Replace("//", "https://"))"
+                         alt="@current?.Condition?.Text"
+                         class="weather-icon-large">
+                    <div class="condition-text">@current?.Condition?.Text</div>
+                </div>
+                <div class="details-section">
+                    <div class="detail-item">
+                        <span class="detail-label">Ветер:</span>
+                        <span class="detail-value">
+                            @{
+                                var windMs = UnitConverter.KmhToMs(current?.WindKph ?? 0);
+                                var windDir = UnitConverter.TranslateWindDirection(current?.WindDir);
+                            }
+                            @windMs м/с, @windDir
+                        </span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Влажность:</span>
+                        <span class="detail-value">@current?.Humidity%</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Давление:</span>
+                        <span class="detail-value">@UnitConverter.GetPressureString(current?.PressureMb ?? 0)</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">УФ индекс:</span>
+                        <span class="detail-value">@current?.Uv</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Почасовой прогноз -->
+        @if (Model.HourlyForecasts != null && Model.HourlyForecasts.Any())
+        {
+            <div class="hourly-forecast">
+                <h2>Почасовой прогноз</h2>
+                <div class="hourly-scroll">
+                    @foreach (var hour in Model.HourlyForecasts)
+                    {
+                        <div class="hour-card">
+                            <div class="hour-time">@hour.Time</div>
+                            <img src="@(hour.ConditionIcon?.Replace("//", "https://"))"
+                                 alt="@hour.ConditionText"
+                                 class="weather-icon-small">
+                            <div class="hour-temp">@Math.Round(hour.TempC)°C</div>
+                            <div class="hour-humidity">💧 @hour.Humidity%</div>
+                            @if (hour.ChanceOfRain > 0)
+                            {
+                                <div class="rain-chance">🌧️ @hour.ChanceOfRain%</div>
+                            }
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+
+        <!-- Прогноз на 3 дня -->
+        @if (Model.DailyForecasts != null && Model.DailyForecasts.Any())
+        {
+            <div class="daily-forecast">
+                <h2>Прогноз на 3 дня</h2>
+                <div class="daily-grid">
+                    @foreach (var day in Model.DailyForecasts.Take(3))
+                    {
+                        <div class="day-card">
+                            <div class="day-name">@day.DayOfWeek</div>
+                            <div class="day-date">@day.Date</div>
+                            <img src="@(day.ConditionIcon?.Replace("//", "https://"))"
+                                 alt="@day.ConditionText"
+                                 class="weather-icon-medium">
+                            <div class="day-temp">
+                                <span class="max-temp">@Math.Round(day.MaxTempC)°</span>
+                                <span class="min-temp">@Math.Round(day.MinTempC)°</span>
+                            </div>
+                            <div class="day-condition">@day.ConditionText</div>
+                            <div class="day-humidity">💧 @day.AvgHumidity%</div>
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+
+        <div class="refresh-button-container">
+            <button class="refresh-btn" onclick="refreshWeather()">Обновить</button>
+        </div>
+    </div>
+}
+else
+{
+    <div class="error-container">
+        <div class="error-icon">⚠️</div>
+        <h3>Ошибка загрузки данных</h3>
+        <p>@Model.ErrorMessage</p>
+        <button class="retry-btn" onclick="refreshWeather()">Повторить попытку</button>
+    </div>
+}
